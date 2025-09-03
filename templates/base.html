@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlertSphere - Smart Home Security</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+    
+    <script>
+        // Toggle system on/off
+        function toggleSystem() {
+            fetch('/toggle-system', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ action: 'toggle' })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Success:', data);
+                const indicator = document.querySelector('.indicator');
+                const statusText = document.querySelector('.status-indicator span');
+                
+                if (data.status === 'success') {
+                    if (data.system_status === 'on') {
+                        indicator.classList.add('active');
+                        statusText.textContent = 'System is active';
+                        alert('System turned ON');
+                    } else {
+                        indicator.classList.remove('active');
+                        statusText.textContent = 'System is off';
+                        alert('System turned OFF');
+                    }
+                }
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                alert('Error toggling system');
+            });
+        }
+        
+        // Trigger emergency alert
+        function triggerEmergency() {
+            fetch('/trigger-emergency', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ emergency: true })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Success:', data);
+                alert('Emergency alert triggered! Authorities notified.');
+                
+                // Add to activity feed
+                const feed = document.querySelector('.activity-feed');
+                const newItem = document.createElement('div');
+                newItem.className = 'feed-item';
+                newItem.innerHTML = `
+                    <p><i class="fas fa-exclamation-circle" style="color: #e74c3c;"></i> Emergency alert activated</p>
+                    <small>Just now</small>
+                `;
+                feed.insertBefore(newItem, feed.children[1]);
+            })
+            .catch((error) => {
+                console.error('Error:', error);
+                alert('Error triggering emergency');
+            });
+        }
+        
+        // Simulate motion detection (just for UI demonstration)
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                const feed = document.querySelector('.activity-feed');
+                const newItem = document.createElement('div');
+                newItem.className = 'feed-item';
+                newItem.innerHTML = `
+                    <p><i class="fas fa-info-circle" style="color: #3498db;"></i> Motion detected in ${['Living Room', 'Kitchen', 'Bedroom', 'Hallway'][Math.floor(Math.random()*4)]}</p>
+                    <small>Just now</small>
+                `;
+                feed.insertBefore(newItem, feed.children[1]);
+                
+                // Flash the sensor
+                document.querySelector('.motion-sensor').style.backgroundColor = '#ffcc99';
+                setTimeout(() => {
+                    document.querySelector('.motion-sensor').style.backgroundColor = '';
+                }, 1000);
+            }
+        }, 10000);
+    </script>
+</body>
+</html>

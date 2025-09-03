@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="logo">
+    <i class="fas fa-shield-alt logo-icon"></i>
+    <h1 class="logo-text">AlertSphere</h1>
+</div>
+
+<h2 class="welcome-text">Welcome To AlertSphere</h2>
+
+<div class="status-panel">
+    <h3 class="status-title">System Status</h3>
+    <div class="status-indicator">
+        <div class="indicator active"></div>
+        <span>System is active</span>
+    </div>
+</div>
+
+<div class="controls">
+    <button class="control-btn power-btn" onclick="toggleSystem()">
+        <i class="fas fa-power-off btn-icon"></i>
+        <span>ON/OFF</span>
+    </button>
+    
+    <button class="control-btn emergency-btn" onclick="triggerEmergency()">
+        <i class="fas fa-exclamation-triangle btn-icon"></i>
+        <span>EMERGENCY</span>
+    </button>
+</div>
+
+<div class="motion-sensor">
+    <i class="fas fa-running sensor-icon"></i>
+    <div class="detection-beam"></div>
+</div>
+
+<div class="info-panel">
+    <h3 class="info-title">How It Works</h3>
+    <p class="info-text">• Motion sensors detect movement in protected areas</p>
+    <p class="info-text">• Instant alerts are sent to your phone and email</p>
+    <p class="info-text">• The system can trigger an audible alarm to deter intruders</p>
+    <p class="info-text">• Emergency button sends immediate distress signals</p>
+</div>
+
+<div class="activity-feed">
+    <h3 class="feed-title">Recent Activity</h3>
+    <div class="feed-item">
+        <p><i class="fas fa-check-circle" style="color: #2ecc71;"></i> System initialized - All sensors active</p>
+        <small>Just now</small>
+    </div>
+    <div class="feed-item">
+        <p><i class="fas fa-info-circle" style="color: #3498db;"></i> Motion detected in Living Room</p>
+        <small>2 minutes ago</small>
+    </div>
+    <div class="feed-item">
+        <p><i class="fas fa-check-circle" style="color: #2ecc71;"></i> Alert email sent to user@example.com</p>
+        <small>5 minutes ago</small>
+    </div>
+</div>
+
+<div class="footer">
+    <p>AlertSphere © 2023 | Smart Home Security System</p>
+</div>
+{% endblock %}
